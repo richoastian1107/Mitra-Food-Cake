@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan Makanan Online - Mitra Food & Cake</title>
+    <!-- Memuat Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #29231f;
+            --muted: #766b63;
+            --cream: #fffaf3;
+            --paper: #ffffff;
+            --tomato: #e65335;
+            --tomato-dark: #b93824;
+            --mustard: #f2b544;
+            --line: #f0e4d8;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream) !important;
+            background-image: radial-gradient(#eadccd 1px, transparent 1px) !important;
+            background-size: 22px 22px !important;
+        }
+        .container { max-width: 1180px; }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 3.5rem 2rem 3rem;
+            color: white;
+            border-radius: 24px;
+            background: linear-gradient(110deg, rgba(35, 23, 17, .94), rgba(117, 44, 25, .75)), url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=85') center/cover;
+            box-shadow: 0 18px 45px rgba(86, 48, 27, .18);
+        }
+        .hero h1 { color: #fff8ed !important; font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1; }
+        .hero p { max-width: 560px; color: #f8dfc8 !important; font-size: 1.05rem; }
+        .eyebrow { color: #ffd27b; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+        .brand-mark {
+            display: grid; place-items: center; width: 82px; height: 82px; margin-bottom: 1.3rem;
+            border: 4px solid rgba(255,255,255,.65); border-radius: 50%; background: var(--mustard);
+            color: #6b301e; font-size: 2.2rem; box-shadow: 0 8px 22px rgba(0,0,0,.2);
+        }
+        .section-heading { font-family: 'Playfair Display', serif; font-size: 1.65rem; }
+        .menu-card, .data-card, .summary-card, .contact-card {
+            border: 1px solid var(--line) !important; border-radius: 16px !important; background: rgba(255,255,255,.94);
+            box-shadow: 0 8px 25px rgba(103, 64, 35, .07) !important;
+        }
+        .menu-card { padding: 1rem !important; }
+        .menu-card h5 { color: var(--tomato-dark) !important; font-family: 'Playfair Display', serif; font-size: 1.25rem; border-bottom-color: var(--line) !important; }
+        .menu-card .list-group-item { margin: 3px 0; border: 0; border-radius: 10px; color: var(--ink); transition: background .2s, transform .2s; }
+        .menu-card .list-group-item:hover { background: #fff2e5; transform: translateX(3px); }
+        .menu-card .list-group-item:has(input:checked) { background: #fff0dc; box-shadow: inset 4px 0 var(--tomato); font-weight: 700; }
+        .menu-item { accent-color: var(--tomato); width: 1.1em; height: 1.1em; }
+        .menu-card .badge { color: #8f3b23 !important; background: #ffe2b1 !important; font-weight: 700; }
+        .data-card h4, .summary-card h4, .contact-card h5 { color: var(--tomato-dark) !important; font-family: 'Playfair Display', serif; }
+        .table { --bs-table-bg: transparent; }
+        .table-light { --bs-table-bg: #fff7ec; color: var(--muted); }
+        .form-control { border-color: #ead9c8; border-radius: 9px; }
+        .form-control:focus { border-color: var(--mustard); box-shadow: 0 0 0 .2rem rgba(242,181,68,.2); }
+        .btn-success { border: 0; background: var(--tomato); border-radius: 10px; box-shadow: 0 8px 18px rgba(230,83,53,.25) !important; }
+        .btn-success:hover { background: var(--tomato-dark); }
+        .summary-card { top: 20px; }
+        .text-primary { color: var(--tomato) !important; }
+        @media (max-width: 576px) { .hero { padding: 2.2rem 1.3rem; border-radius: 18px; } .container { padding-left: 1rem; padding-right: 1rem; } }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <!-- Header dengan Logo -->
+        <div class="hero mb-5">
+            <div class="brand-mark" aria-hidden="true">🍳</div>
+            <div class="eyebrow">Hangat • Lezat • Siap dipesan</div>
+            <h1 class="fw-bold">Mitra Food & Cake</h1>
+            <p class="mb-0">Pilih comfort food favoritmu, racik pesanan, lalu biar kami siapkan dengan sepenuh hati.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Kolom Daftar Menu & Formulir -->
+            <div class="col-lg-8">
+                <form id="orderForm">
+                    <h4 class="section-heading mb-3">1. Pilih Menu Pesanan</h4>
+                    
+                    <!-- Kategori: Nasgor & Olahan Ayam -->
+                    <div class="card menu-card shadow-sm border-0 p-3 mb-3">
+                        <h5 class="text-secondary border-bottom pb-2">Nasi Goreng & Ayam</h5>
+                        <div class="list-group list-group-flush">
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Nasgor Selimut" data-price="15000"> Nasgor Selimut</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Nasgor Sosis" data-price="15000"> Nasgor Sosis</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Nasgor Telur" data-price="15000"> Nasgor Telur</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Nasgor Vegetables" data-price="15000"> Nasgor Vegetables</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Nasgor Kampung" data-price="13000"> Nasgor Kampung</div>
+                                <span class="badge bg-primary rounded-pill">Rp 13.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Pop-pop" data-price="15000"> Ayam Pop-pop</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Katsu" data-price="20000"> Ayam Katsu</div>
+                                <span class="badge bg-primary rounded-pill">Rp 20.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Bakar" data-price="10000"> Ayam Bakar</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Goreng" data-price="10000"> Ayam Goreng</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Geprek" data-price="13000"> Ayam Geprek</div>
+                                <span class="badge bg-primary rounded-pill">Rp 13.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ayam Penyet" data-price="13000"> Ayam Penyet</div>
+                                <span class="badge bg-primary rounded-pill">Rp 13.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Kategori: Sosis, Bakso, Kentang & Camilan -->
+                    <div class="card menu-card shadow-sm border-0 p-3 mb-3">
+                        <h5 class="text-secondary border-bottom pb-2">Camilan & Sosis/Bakso</h5>
+                        <div class="list-group list-group-flush">
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sosis Crispy" data-price="10000"> Sosis Crispy</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sosis Goreng" data-price="10000"> Sosis Goreng</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sosis Telur" data-price="10000"> Sosis Telur</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sosis Bakar" data-price="10000"> Sosis Bakar</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Mix Plater" data-price="15000"> Mix Plater</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Bakso Bakar" data-price="10000"> Bakso Bakar</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Bakso Goreng Mercon" data-price="10000"> Bakso Goreng Mercon</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Kentang Goreng" data-price="10000"> Kentang Goreng</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Donat (1 pcs)" data-price="5000"> Donat (Satuan)</div>
+                                <span class="badge bg-primary rounded-pill">Rp 5.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Donat (6 pcs)" data-price="25000"> Donat (Paket 6 pcs)</div>
+                                <span class="badge bg-primary rounded-pill">Rp 25.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Roti Bakar" data-price="15000"> Roti Bakar</div>
+                                <span class="badge bg-primary rounded-pill">Rp 15.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Roti Siram" data-price="20000"> Roti Siram</div>
+                                <span class="badge bg-primary rounded-pill">Rp 20.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Donat Burger" data-price="10000"> Donat Burger</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000 (Keju: 13k)</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Burger" data-price="12000"> Burger</div>
+                                <span class="badge bg-primary rounded-pill">Rp 12.000 (Keju: 15k)</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Hotdog" data-price="12000"> Hotdog</div>
+                                <span class="badge bg-primary rounded-pill">Rp 12.000 (Keju: 15k)</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Pisang Crispy" data-price="10000"> Pisang Crispy</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Ipumie" data-price="20000"> Ipumie</div>
+                                <span class="badge bg-primary rounded-pill">Rp 20.000 (Special: 25k)</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Odeng Kuah / Mercon / Seblak" data-price="20000"> Odeng Kuah / Mercon / Seblak</div>
+                                <span class="badge bg-primary rounded-pill">Rp 20.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Kategori: Minuman -->
+                    <div class="card menu-card shadow-sm border-0 p-3 mb-4">
+                        <h5 class="text-secondary border-bottom pb-2">Minuman</h5>
+                        <div class="list-group list-group-flush">
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Milky Ice" data-price="10000"> Milky Ice</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Milky Bland" data-price="10000"> Milky Bland</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Jus Buah" data-price="10000"> Jus Buah</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Jeruk Peras / Hangat" data-price="10000"> Jeruk Peras / Hangat</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sop Jelly" data-price="10000"> Sop Jelly</div>
+                                <span class="badge bg-primary rounded-pill">Rp 10.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Sop Buah" data-price="13000"> Sop Buah</div>
+                                <span class="badge bg-primary rounded-pill">Rp 13.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Teh Manis (Es/Hot)" data-price="5000"> Teh Manis (Es/Hot)</div>
+                                <span class="badge bg-primary rounded-pill">Rp 5.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div><input class="form-check-input me-2 menu-item" type="checkbox" value="Teh Susu (Es/Hot)" data-price="8000"> Teh Susu (Es/Hot)</div>
+                                <span class="badge bg-primary rounded-pill">Rp 8.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Data Pemesan -->
+                    <div class="card data-card shadow-sm border-0 p-4 mb-4">
+                        <h4 class="mb-3">2. Data Pemesan</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" class="table-light" style="width: 35%;">
+                                            <label for="customerName" class="mb-0">Nama Pemesan</label>
+                                        </th>
+                                        <td>
+                                            <input type="text" class="form-control" id="customerName" placeholder="Masukkan nama Anda" required>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="table-light">
+                                            <label for="orderNote" class="mb-0">Keterangan</label>
+                                        </th>
+                                        <td>
+                                            <textarea class="form-control" id="orderNote" rows="2" placeholder="Contoh: level pedas, tanpa bawang, atau catatan lainnya"></textarea>
+                                        </td>
+                                    </tr>
+                                    <tr class="d-none" id="addressContainer">
+                                        <th scope="row" class="table-light">
+                                            <label for="address" class="mb-0">Alamat Pengiriman</label>
+                                        </th>
+                                        <td>
+                                            <textarea class="form-control" id="address" rows="3" placeholder="Masukkan nama jalan, nomor rumah, patokan..."></textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Metode Pengiriman -->
+                    <div class="card shadow-sm border-0 p-4 mb-4">
+                        <h4 class="mb-3">3. Metode Pengiriman</h4>
+                        <div class="mb-3">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="deliveryMethod" id="takeaway" value="Ambil di Tempat" checked>
+                                <label class="form-check-label" for="takeaway">Ambil di Tempat (Gratis)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="deliveryMethod" id="delivery" value="Diantar">
+                                <label class="form-check-label" for="delivery">Diantar (+Rp 10.000)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Submit -->
+                    <button type="button" class="btn btn-success w-100 py-3 fw-bold fs-5 shadow-sm" onclick="processOrder()">Pesan Sekarang</button>
+                </form>
+            </div>
+
+            <!-- Kolom Ringkasan Pesanan, Pembayaran QRIS & Kontak -->
+            <div class="col-lg-4">
+                <div class="card summary-card shadow-sm border-0 p-4 bg-white sticky-top mb-4" style="top: 20px;">
+                    <h4 class="mb-3 text-secondary">Ringkasan Pesanan</h4>
+                    <hr>
+                    <div id="orderSummary">
+                        <p class="text-muted">Belum ada menu yang dipilih.</p>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                        <span>Total:</span>
+                        <span id="totalPrice" class="text-primary">Rp 0</span>
+                    </div>
+
+                    <!-- Bagian Pembayaran QRIS -->
+                    <div class="text-center mt-3 pt-3 border-top">
+                        <h5 class="text-secondary mb-2" style="font-family: 'Playfair Display', serif; font-size: 1.15rem;">Pembayaran QRIS</h5>
+                        <p class="text-muted small mb-2">Scan QR di bawah untuk pembayaran instan:</p>
+                        <div class="p-2 border rounded bg-light d-inline-block shadow-sm">
+                            <!-- Ganti 'qris.jpg' dengan nama file gambar QRIS Anda -->
+                            <img src="qris.jpg" alt="QRIS Richo Astian" class="img-fluid rounded" style="max-width: 220px;">
+                        </div>
+                        <p class="text-muted small mt-2 mb-0"><strong>RICHO ASTIAN</strong><br>Bank Mandiri<br><span class="text-danger" style="font-size: 0.8rem;">*Berlaku 1x transaksi</span></p>
+                    </div>
+                </div>
+
+                <!-- Informasi Kontak sesuai Logo -->
+                <div class="card contact-card shadow-sm border-0 p-4 bg-white">
+                    <h5 class="mb-3 text-secondary">Hubungi Kami</h5>
+                    <p class="mb-2 text-muted small">Ada pertanyaan atau ingin pesan manual? Hubungi kontak di bawah:</p>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <strong>WhatsApp:</strong> <a href="https://wa.me/6282282302502" target="_blank" class="text-decoration-none">0822-8230-2502</a>
+                        </li>
+                        <li>
+                            <strong>Facebook:</strong> @ MITRA MITRA
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script>
+        const menuItems = document.querySelectorAll('.menu-item');
+        const addressContainer = document.getElementById('addressContainer');
+        const orderSummary = document.getElementById('orderSummary');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        document.querySelectorAll('input[name="deliveryMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'Diantar') {
+                    addressContainer.classList.remove('d-none');
+                } else {
+                    addressContainer.classList.add('d-none');
+                }
+                calculateTotal();
+            });
+        });
+
+        menuItems.forEach(item => {
+            item.addEventListener('change', calculateTotal);
+        });
+
+        function calculateTotal() {
+            let total = 0;
+            let summaryHTML = '<ul class="list-unstyled mb-0">';
+            let hasItem = false;
+
+            menuItems.forEach(item => {
+                if (item.checked) {
+                    hasItem = true;
+                    let name = item.value;
+                    let price = parseInt(item.getAttribute('data-price'));
+                    total += price;
+                    summaryHTML += `<li class="d-flex justify-content-between mb-2"><span>${name}</span> <span>Rp ${price.toLocaleString('id-ID')}</span></li>`;
+                }
+            });
+
+            const selectedDelivery = document.querySelector('input[name="deliveryMethod"]:checked').value;
+            let shippingCost = 0;
+            if (selectedDelivery === 'Diantar') {
+                shippingCost = 10000;
+                total += shippingCost;
+                summaryHTML += `<li class="d-flex justify-content-between mb-2 text-muted"><span>Biaya Antar</span> <span>Rp ${shippingCost.toLocaleString('id-ID')}</span></li>`;
+            }
+
+            if (!hasItem) {
+                orderSummary.innerHTML = '<p class="text-muted">Belum ada menu yang dipilih.</p>';
+            } else {
+                orderSummary.innerHTML = summaryHTML + '</ul>';
+            }
+
+            totalPriceEl.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function processOrder() {
+            let hasItem = Array.from(menuItems).some(item => item.checked);
+            if (!hasItem) {
+                alert('Silakan pilih minimal satu menu pesanan terlebih dahulu!');
+                return;
+            }
+
+            const customerName = document.getElementById('customerName').value.trim();
+            if (customerName === '') {
+                alert('Mohon masukkan nama pemesan terlebih dahulu!');
+                document.getElementById('customerName').focus();
+                return;
+            }
+
+            const orderNote = document.getElementById('orderNote').value.trim() || '-';
+            const selectedDelivery = document.querySelector('input[name="deliveryMethod"]:checked').value;
+            const selectedItems = [];
+            let total = 0;
+
+            menuItems.forEach(item => {
+                if (item.checked) {
+                    const price = parseInt(item.getAttribute('data-price'));
+                    selectedItems.push(`- ${item.value}: Rp ${price.toLocaleString('id-ID')}`);
+                    total += price;
+                }
+            });
+
+            let shippingCost = 0;
+            let address = '-';
+            if (selectedDelivery === 'Diantar') {
+                address = document.getElementById('address').value.trim();
+                if (address === '') {
+                    alert('Mohon masukkan alamat pengiriman terlebih dahulu!');
+                    return;
+                }
+                shippingCost = 10000;
+                total += shippingCost;
+            }
+
+            const message = [
+                'Halo Mitra Food & Cake, saya ingin memesan:',
+                `Nama pemesan: ${customerName}`,
+                `Keterangan: ${orderNote}`,
+                '',
+                ...selectedItems,
+                '',
+                `Metode: ${selectedDelivery}`,
+                `Alamat: ${address}`,
+                `Biaya antar: Rp ${shippingCost.toLocaleString('id-ID')}`,
+                `Total: Rp ${total.toLocaleString('id-ID')}`,
+                '',
+                'Mohon dikonfirmasi. Terima kasih.'
+            ].join('\n');
+
+            window.open(`https://wa.me/6282282302502?text=${encodeURIComponent(message)}`, '_blank');
+            document.getElementById('orderForm').reset();
+            addressContainer.classList.add('d-none');
+            calculateTotal();
+        }
+    </script>
+</body>
+</html>
